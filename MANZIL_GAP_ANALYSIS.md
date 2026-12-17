@@ -67,14 +67,14 @@ Belgilar: ✅ ishlaydi (sinovdan o'tdi) · ⚠️ qisman / shart bilan · ❌ ha
 | Login/parol har bir gidga bot orqali alohida | ✅ faqat gidning o'z Telegram chatiga; 30 daqiqadan keyin xabar o'chiriladi; admin parolni ko'rmaydi |
 | Bank hisobiga o'tkazma cheki/kvitansiyasini AI tekshirishi | ✅ AI faqat o'qiydi, qoidalar serverda, yakuniy tasdiq — moliya xodimi. ⚠️ AI kaliti (`GEMINI_API_KEY`) va bank rekvizitlari kiritilishi kerak; AI soxta chekni 100% aniqlay olmaydi — pul hisobga tushganini bank ko'chirmasida ko'rish shart |
 | Manzillar: 30% ro'yxat / 70% batafsil | ✅ gid platformasida; telefonda batafsil to'liq ekranda |
-| Free rejada ma'lumot saqlanishi | ❌ Render Free'da baza uxlash/deploy paytida o'chadi (gid hisoblari va cheklar ham). Starter + 1 GB disk kerak |
+| Free rejada ma'lumot saqlanishi | ✅ v3.5: bazaning nusxasi Neon Postgres'da (`DATABASE_URL`), uxlash/deploy/qulashdan keyin tiklanadi; kunlik nusxa 7 kun |
 
 ## 3d. v3.4
 | Talab | Holat |
 |---|---|
 | Tur-paketlarni bron qilish | ✅ so'rov → xodim sana va yakuniy narxni tasdiqlaydi → mijoz karta yoki bank o'tkazmasi bilan to'laydi; rad etish sababi mijozga ko'rinadi |
 | To'lanmay qolgan bronni keyin to'lash | ✅ "Sayohatlarim" → To'lash (karta/bank), botda bank o'tkazmasi |
-| Bepul rejada pul yo'qolishi xavfi | ⚠️ qisman: bazada yo'q Stripe to'lovi haqida xodimlarga ogohlantirish. To'liq yechim — Starter + disk |
+| Bepul rejada pul yo'qolishi xavfi | ✅ v3.5: baza Postgres'dagi nusxa bilan saqlanadi; ogohlantirish ham qoldi (qattiq qulashda oxirgi soniyalar uchun) |
 
 ## 4. Xavfsizlik
 ✅ scrypt xesh, parol siyosati, lockout (5 xato/15 daq), rate limit, server tomonida narx hisoblash, parametrlangan SQL, HttpOnly/SameSite cookie, Origin tekshiruvi (CSRF), CSP va xavfsizlik sarlavhalari, path-traversal himoyasi, RBAC (har so'rovda), TOTP 2FA, sessiya xesh holda saqlanadi, parol almashganda sessiyalar bekor, audit zanjiri, CSV formula-injection himoyasi, XSS: admin panelda barcha qiymatlar escape.

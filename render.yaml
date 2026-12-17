@@ -3,24 +3,20 @@ services:
   - type: web
     name: manzil-app
     runtime: node
-    plan: starter            # Persistent Disk faqat pullik rejada ishlaydi (free rejada baza har deployda o'chadi)
-    region: ohio            # mavjud manzil-app xizmati bilan bir xil (disk mintaqani o'zgartirib bo'lmaydi)
+    plan: free              # baza nusxasi Neon Postgres'da (DATABASE_URL): diskisiz ham saqlanadi
+    region: ohio            # Neon project ham AWS US East 2 (Ohio) da bo'lsin
     branch: main
-    buildCommand: echo "npm paketlari kerak emas"
+    buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /api/health
     autoDeploy: true
-    disk:
-      name: manzil-data
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: "22"
       - key: NODE_ENV
         value: production
-      - key: DB_PATH
-        value: /data/manzil.db
+      - key: DATABASE_URL
+        sync: false          # Neon → Connect (Connection pooling o'chiq) ulanish satri
       - key: PUBLIC_URL
         sync: false          # masalan https://manzil.onrender.com yoki https://manzil.uz
       - key: ADMIN_EMAIL
@@ -47,7 +43,5 @@ services:
         sync: false
       - key: PAYME_KEY
         sync: false
-      - key: BACKUP_DIR
-        value: /data/backups
       - key: OPENAI_API_KEY
         sync: false
